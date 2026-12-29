@@ -1,0 +1,2524 @@
+# ============================================================================
+#  THE GLOSSARY. This is the only file you need to edit.
+#  Save a change on GitHub and the page is rebuilt in about a minute.
+#
+#  To add a term, copy this block to the end of the file and fill it in:
+#
+#  - id: short-name               unique; lower-case letters, numbers and hyphens
+#    term: Name shown on the page
+#    topic: GLMs                  one of the topics listed below
+#    definition: >-
+#      One to three short sentences. Use <sub> and <sup> for subscripts and
+#      superscripts. No other HTML is needed.
+#    r: "glm(y ~ x)"              optional; keep the double quotes
+#    see: [other-id, another-id]  optional; ids of related terms
+#    learn:                       optional; where the term is explained
+#      - text: "Aula 15: Title of the slide"
+#        url: https://...
+#
+#  Keep the spaces at the start of each line: they matter. The order of the
+#  terms does not, because the page sorts them alphabetically.
+# ============================================================================
+
+title: Ecological modelling glossary
+author: ""          # your name, as you want it to appear at the bottom of the page
+
+topics:
+  - Foundations
+  - Linear models
+  - Selection & validation
+  - GLMs
+  - Distributions & links
+  - GAMs
+  - Mixed models
+  - Special responses
+  - Detection & abundance
+  - Space, time & movement
+  - Species distributions
+
+terms:
+  - id: aic
+    term: AIC / AICc
+    topic: Selection & validation
+    definition: >-
+      A score that rewards fit and penalises complexity: AIC = −2 log L + 2K, where L is the
+      maximised likelihood and K the number of estimated parameters. Lower is better, but
+      only differences between models fitted to the same response data mean anything. AICc
+      adds a small-sample correction.
+    r: "AIC(m1, m2)"
+    see: [akaike-weight, likelihood, parsimony]
+    learn:
+      - text: "Aula 15: AIC balances fit and complexity"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/aic-balances-fit-and-complexity
+      - text: "Ana’s notes: Way 2 to choose: AIC"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#way-2-to-choose-aic
+
+  - id: akaike-weight
+    term: Akaike weight
+    topic: Selection & validation
+    definition: >-
+      The relative support for a model within the candidate set, computed from its AIC (or
+      AICc) difference to the best model; weights sum to 1. A high weight means “best of
+      this set”, not “good”: every model in the set may be poor.
+    see: [aic, model-averaging]
+    learn:
+      - text: "Aula 15: Reading an AIC table"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/reading-an-aic-table
+      - text: "Ana’s notes: Way 2 to choose: AIC"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#way-2-to-choose-aic
+
+  - id: ancova
+    term: ANCOVA
+    topic: Linear models
+    definition: >-
+      A linear model with at least one factor and one numeric predictor. It compares groups
+      after adjusting for the numeric variable, for example bird abundance among grazing
+      levels at the same patch area.
+    r: "lm(y ~ factor + x)"
+    see: [anova, linear-model, interaction]
+    learn:
+      - text: "Aula 21: Familiar tests were models all along"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/familiar-tests-were-models-all-along
+      - text: "Ana’s notes: Most classic tests are just linear models"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#most-classic-tests-are-just-linear-models-t14
+
+  - id: anova
+    term: ANOVA
+    topic: Linear models
+    definition: >-
+      A linear model whose predictors are factors. It splits the variation in the response
+      into variation between and within groups, and uses an F-test to ask whether all group
+      means could be equal. It does not say which groups differ.
+    r: "anova(lm(y ~ group))"
+    see: [factor, linear-model]
+    learn:
+      - text: "Aula 21: Familiar tests were models all along"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/familiar-tests-were-models-all-along
+      - text: "Ana’s notes: Most classic tests are just linear models"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#most-classic-tests-are-just-linear-models-t14
+      - text: "App: ANOVA & Kruskal–Wallis"
+        url: https://tiagoamarques.github.io/illustratingANOVA/
+
+  - id: ar1
+    term: AR(1) / autoregressive model
+    topic: Space, time & movement
+    definition: >-
+      A model in which each value (or each error) depends on the previous one: ε<sub>t</sub>
+      = φε<sub>t−1</sub> + u<sub>t</sub>. For equally spaced times, the correlation fades as
+      φ, φ², φ³… An AR(p) model uses the previous p values.
+    r: "nlme::corAR1()"
+    see: [autocorrelation, arima]
+    learn:
+      - text: "Aula 19: Regression with autocorrelated errors"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/time-correlation-main
+
+  - id: arima
+    term: ARIMA
+    topic: Space, time & movement
+    definition: >-
+      A family of time-series models that combines dependence on past values (AR),
+      dependence on past random shocks (MA) and differencing (I) to remove changes in level
+      or trend. It describes temporal dynamics, not their ecological cause.
+    r: "arima()"
+    see: [ar1, stationarity]
+    learn:
+      - text: "Aula 19: AR, MA, ARMA and ARIMA models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/ar-ma-arma-and-arima-models
+
+  - id: auc
+    term: AUC
+    topic: Species distributions
+    definition: >-
+      Area under the ROC curve: the probability that a randomly chosen presence receives a
+      higher predicted value than a randomly chosen absence. A value of 0.5 is no better
+      than chance. It measures ranking, not whether predicted probabilities are correct, and
+      is often criticised for judging SDMs.
+    see: [sdm, confusion-matrix]
+    learn:
+      - text: "Ana’s notes: Step 4 — Technique"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#step-4-technique
+
+  - id: autocorrelation
+    term: Autocorrelation
+    topic: Space, time & movement
+    definition: >-
+      Similarity between observations that are close in time or space. If it remains in the
+      residuals, the data contain less independent information than the number of rows
+      suggests, and standard errors are usually too small.
+    r: "acf(residuals(m))"
+    see: [ar1, independence, acf]
+    learn:
+      - text: "Aula 19: Order matters"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/order-matters
+
+  - id: acf
+    term: Autocorrelation function (ACF)
+    topic: Space, time & movement
+    definition: >-
+      The correlation between a series and itself at increasing time lags. After fitting a
+      model, plot the ACF of the residuals: bars outside the dashed bounds, or a systematic
+      pattern, suggest unmodelled temporal dependence.
+    r: "acf()"
+    see: [autocorrelation]
+    learn:
+      - text: "Aula 19: Diagnose residual time dependence"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/diagnose-residual-time-dependence
+      - text: "Aula 19: Did the AR(1) structure remove autocorrelation?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/did-the-ar1-structure-remove-autocorrelation
+
+  - id: bam
+    term: BAM diagram
+    topic: Species distributions
+    definition: >-
+      A scheme of what limits a species’ distribution: Biotic interactions (B), Abiotic
+      conditions (A) and the area accessible through Movement (M). The species is expected
+      where the three overlap.
+    see: [niche, sdm]
+    learn:
+      - text: "Ana’s notes: BAM diagram"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#bam-diagram
+
+  - id: baseline-logit
+    term: Baseline-category logit
+    topic: Distributions & links
+    definition: >-
+      The link used in multinomial regression: log(p<sub>j</sub> / p<sub>ref</sub>),
+      comparing each category j with a reference category. There is one linear predictor per
+      non-reference category, and exp(β) says how that ratio of probabilities is multiplied
+      (often called a relative-risk ratio).
+    r: "nnet::multinom()"
+    see: [multinomial-distribution, logit-link, reference-level]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "Aulas 16–17: Translate multinomial coefficients into relative-risk ratios"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/translate-multinomial-coefficients-into-relative-risk-ratios
+
+  - id: basis-function
+    term: Basis function
+    topic: GAMs
+    definition: >-
+      One of the simple curves used to build a smooth. Each is multiplied by an estimated
+      coefficient, and the weighted curves are added: f(x) = b<sub>1</sub>(x)θ<sub>1</sub> +
+      … + b<sub>k</sub>(x)θ<sub>k</sub>.
+    see: [smooth, k]
+    learn:
+      - text: "Aulas 16–17: A smooth is built from basis functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/a-smooth-is-built-from-basis-functions
+      - text: "App: GAM basis functions"
+        url: https://tiagoamarques.github.io/GAMbasisfunctions/
+
+  - id: bayesian
+    term: Bayesian inference
+    topic: Foundations
+    definition: >-
+      An approach that describes uncertainty about parameters with probability
+      distributions. A prior (what is assumed before the data) is combined with the
+      likelihood to give a posterior, on which conclusions are based: posterior ∝ likelihood
+      × prior.
+    see: [likelihood, mcmc, p-value]
+    learn:
+      - text: "Aula 21, additional material: Bayesian statistics"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_powerpoint_material.html#/slide-46
+      - text: "Ana’s notes: The prosecutor's fallacy (flipping the \"given\")"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-prosecutors-fallacy-flipping-the-given
+      - text: "App: MCMC for Bayesian inference"
+        url: https://tiagoamarques.github.io/EcologicalMCMC/
+
+  - id: bernoulli-distribution
+    term: Bernoulli distribution
+    topic: Distributions & links
+    definition: >-
+      The distribution of a single yes/no outcome, such as presence (1) or absence (0). Its
+      only parameter is p, the probability of a 1; the mean is p and the variance is p(1 −
+      p). It is a binomial distribution with one trial.
+    r: "family = binomial"
+    see: [binomial-distribution, occupancy]
+    learn:
+      - text: "Aula 19: Occupancy and detection models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/occupancy-and-detection-models
+
+  - id: beta-distribution
+    term: Beta distribution
+    topic: Distributions & links
+    definition: >-
+      A distribution for continuous proportions strictly between 0 and 1. In regression it
+      is described by a mean μ and a precision φ, with variance μ(1 − μ)/(1 + φ): higher
+      precision means less spread. The usual link is the logit. Exact 0s and 1s are not
+      allowed.
+    r: "mgcv::betar(link = \"logit\")"
+    see: [beta-regression, logit-link]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: Beta-regression interpretation and recovery"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/beta-regression-interpretation-and-recovery
+
+  - id: beta-regression
+    term: Beta regression
+    topic: GLMs
+    definition: >-
+      A model for continuous proportions strictly between 0 and 1 that have no number of
+      trials behind them, such as the fraction of a plot covered by seagrass. If you have
+      successes out of a known number of trials, use a binomial model instead.
+    r: "mgcv::gam(family = betar())"
+    see: [beta-distribution, binomial]
+    learn:
+      - text: "Aulas 16–17: Seagrass cover: a continuous proportion"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/extra-beta
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+
+  - id: binomial-distribution
+    term: Binomial distribution
+    topic: Distributions & links
+    definition: >-
+      The distribution of the number of successes in n independent trials with the same
+      probability p, such as eggs hatched out of those laid. The mean is np and the variance
+      np(1 − p), largest at p = 0.5. The usual link is the logit.
+    r: "family = binomial(link = \"logit\")"
+    see: [bernoulli-distribution, binomial, logit-link]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: Small-passerine hatching success"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/extra-binomial
+
+  - id: binomial
+    term: Binomial GLM (logistic regression)
+    topic: GLMs
+    definition: >-
+      A model for yes/no outcomes, or for successes out of a known number of trials, usually
+      with a logit link. Keep the denominator: 3 out of 5 and 60 out of 100 are the same
+      proportion, but the second is far more precise.
+    r: "glm(cbind(succ, fail) ~ x, family = binomial)"
+    see: [binomial-distribution, logit-link, odds]
+    learn:
+      - text: "Aulas 16–17: Binomial denominators"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/optional-note-binomial-denominators
+      - text: "Aulas 16–17: Small-passerine hatching success"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/extra-binomial
+
+  - id: bootstrap
+    term: Bootstrap
+    topic: Selection & validation
+    definition: >-
+      Resampling the observed rows with replacement many times and repeating the analysis
+      each time, to see how much a result changes from sample to sample. The course uses it
+      to test how stable stepwise selection is.
+    see: [stepwise, sensitivity-analysis]
+    learn:
+      - text: "Aula 15: Bootstrap check of selection stability"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/bootstrap-check-of-selection-stability
+
+  - id: candidate-models
+    term: Candidate set
+    topic: Selection & validation
+    definition: >-
+      The small group of models chosen before looking at results, each expressing a
+      plausible ecological hypothesis. Selection can only find the best model within this
+      set, so report all of its members, not only the winner.
+    see: [aic, hypothesis-null]
+    learn:
+      - text: "Aula 15: Candidate models before results"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/candidate-models-before-results
+      - text: "Ana’s notes: The candidate models (each is a hypothesis)"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-candidate-models-each-is-a-hypothesis
+
+  - id: capture-recapture
+    term: Capture–recapture
+    topic: Detection & abundance
+    definition: >-
+      Methods that estimate abundance from repeated encounters with identifiable animals.
+      The share of marked animals among later captures is used to estimate how many were
+      never seen. The simplest estimator, Lincoln–Petersen, is N̂ = MC/R (M marked, C caught
+      later, R of them recaptures).
+    r: "RMark"
+    see: [closure, detection-probability, scr]
+    learn:
+      - text: "Aula 19: Capture-recapture"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/capture-recapture
+
+  - id: censoring
+    term: Censoring
+    topic: Special responses
+    definition: >-
+      The unit is in the dataset, but its value is only partly known, for example “below 0.2
+      mg/L” or “still alive when the study ended”. Do not replace such values with zero or
+      half the limit; use a likelihood that accounts for them.
+    see: [truncation, survival]
+    learn:
+      - text: "Aula 19: Censoring retains partial information"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/censoring-retains-partial-information
+      - text: "Aula 19: Truncation versus censoring"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/truncation-versus-censoring
+
+  - id: closure
+    term: Closure
+    topic: Detection & abundance
+    definition: >-
+      The assumption that the true state does not change between repeat surveys: no births,
+      deaths or movement in or out for abundance, and no change in occupancy for occupancy
+      models. Without it, a real change can be mistaken for a missed detection.
+    see: [occupancy, n-mixture, capture-recapture]
+    learn:
+      - text: "Aula 19: Repeated unmarked counts"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/repeated-unmarked-counts
+
+  - id: coefficient
+    term: Coefficient (β)
+    topic: Linear models
+    definition: >-
+      A number estimated by the model that links a predictor to the response. In a linear
+      model, a slope is the expected change in the response for a one-unit increase in that
+      predictor, with the other predictors held constant. In a GLM it acts on the link
+      scale.
+    r: "coef(m)"
+    see: [intercept, link-scale, effect-size]
+    learn:
+      - text: "Aula 15: A model is an ecological claim"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/a-model-is-an-ecological-claim
+      - text: "Ana’s notes: The words you need"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-words-you-need
+
+  - id: cv-uncertainty
+    term: Coefficient of variation (CV)
+    topic: Detection & abundance
+    definition: >-
+      The standard error of an estimate divided by the estimate itself. Because it has no
+      units, it allows precision to be compared across abundance estimates or across the
+      cells of a density map. A high CV marks an unreliable estimate.
+    see: [standard-error, dsm]
+    learn:
+      - text: "Ana’s notes: The mexdolphins example"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-mexdolphins-example
+
+  - id: collinearity
+    term: Collinearity
+    topic: Linear models
+    definition: >-
+      Strong linear association among predictors. The model struggles to separate their
+      effects, so coefficients become imprecise and unstable. Deciding which variable to
+      drop is an ecological choice, not only a statistical one.
+    r: "cor(); car::vif()"
+    see: [vif, penalised]
+    learn:
+      - text: "Aula 15: Redundancy and collinearity"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/redundancy-and-collinearity
+
+  - id: csr
+    term: Complete spatial randomness
+    topic: Space, time & movement
+    definition: >-
+      The baseline in which points fall independently and with the same intensity everywhere
+      (a homogeneous Poisson process). Departures may reflect habitat gradients, clustering
+      or repulsion between points.
+    see: [point-process, intensity]
+    learn:
+      - text: "Aula 19: Complete spatial randomness"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/complete-spatial-randomness
+
+  - id: conditional-marginal
+    term: Conditional and marginal effects
+    topic: Mixed models
+    definition: >-
+      A conditional effect compares observations with the same random effect, such as visits
+      to the same wetland. A marginal (population-averaged) effect averages over all groups.
+      The two coincide in an LMM but generally differ in a GLMM with a non-identity link.
+    see: [gee, glmm, random-effect]
+    learn:
+      - text: "Aula 18: Conditional interpretation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/conditional-interpretation
+      - text: "Aula 18: Population-averaged effects and GEEs"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/population-averaged-effects
+
+  - id: confidence-interval
+    term: Confidence interval
+    topic: Foundations
+    definition: >-
+      A range calculated so that, over many repeated samples, a stated percentage of such
+      intervals (often 95%) would contain the true value. Its width shows precision. For
+      GLMs, build it on the link scale and then back-transform.
+    r: "confint(m)"
+    see: [standard-error, prediction-interval, link-scale]
+    learn:
+      - text: "Aulas 16–17: Confidence intervals on the response scale"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/confidence-response
+      - text: "Aulas 16–17: Why use the link scale for intervals?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-scale-intervals
+
+  - id: confounding
+    term: Confounding
+    topic: Foundations
+    definition: >-
+      A distortion that arises when a third variable influences both the predictor and the
+      response, so that their association mixes different effects. Variable selection does
+      not remove it; good design and causal reasoning are needed.
+    see: [simpson, interaction]
+    learn:
+      - text: "Aula 15: Model selection cannot salvage a bad design"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/model-selection-cannot-salvage-a-bad-design
+      - text: "Aula 15: Common traps"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/common-traps
+      - text: "App: Simpson’s paradox"
+        url: https://tiagoamarques.github.io/SimpsonsParadox/
+
+  - id: confusion-matrix
+    term: Confusion matrix
+    topic: Species distributions
+    definition: >-
+      A table that crosses predicted and observed presences and absences. It counts correct
+      predictions, false presences and false absences. It requires turning continuous
+      predictions into yes/no, so it depends on the threshold.
+    see: [auc, threshold]
+
+  - id: convergence
+    term: Convergence warning
+    topic: Mixed models
+    definition: >-
+      A message that the fitting algorithm may not have reached a reliable solution. Never
+      ignore it: check the data coding, rescale predictors and look for sparse groups before
+      trying another optimiser.
+    see: [singular-fit]
+    learn:
+      - text: "Aula 18: Convergence warnings"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/convergence-warnings
+
+  - id: cooks-distance
+    term: Cook’s distance
+    topic: Selection & validation
+    definition: >-
+      A measure of how much the fitted model changes when one observation is removed. It
+      combines leverage and residual size. A high value is a reason to investigate the
+      point, not to delete it.
+    r: "cooks.distance(m)"
+    see: [leverage, sensitivity-analysis, residual]
+    learn:
+      - text: "Aula 15: Cook’s distance"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/cooks-distance
+      - text: "Aula 15: Leverage and influence"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/leverage-and-influence
+
+  - id: cross-validation
+    term: Cross-validation
+    topic: Selection & validation
+    definition: >-
+      Repeatedly leaving part of the data out, fitting the model to the rest and predicting
+      the part left out. Leave-one-out (LOOCV) omits one row at a time. If data are grouped
+      in sites, regions or years, leave out whole groups.
+    see: [validation, overfitting, rmse]
+    learn:
+      - text: "Aula 15: LOOCV and model complexity"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/loocv-and-model-complexity
+      - text: "Aula 15: Validation must match the target population"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/validation-must-match-the-target-population
+      - text: "Aula 18: Prediction-based validation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/prediction-based-validation
+
+  - id: cyclic-smooth
+    term: Cyclic smooth
+    topic: GAMs
+    definition: >-
+      A smooth whose two ends are forced to join, for predictors that wrap around, such as
+      day of year, time of day or compass direction.
+    r: "s(day, bs = \"cc\")"
+    see: [smooth, seasonality]
+    learn:
+      - text: "Aulas 16–17: Other useful GAM basis functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/other-gam-bases
+      - text: "Aula 19: Smooth seasonality plus autocorrelation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/smooth-seasonality-plus-autocorrelation
+
+  - id: degrees-of-freedom
+    term: Degrees of freedom (df)
+    topic: Foundations
+    definition: >-
+      The amount of independent information left to estimate variability after estimating
+      other quantities. A linear model with n observations and p coefficients has n − p
+      residual degrees of freedom.
+    r: "df.residual(m)"
+    see: [edf, t-test]
+    learn:
+      - text: "Ana’s notes: What is a statistical test?"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#what-is-a-statistical-test-t05
+      - text: "Aula 15: RMSE and residual standard error"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/optional-note-rmse-and-residual-standard-error
+
+  - id: dsm
+    term: Density surface model (DSM)
+    topic: Detection & abundance
+    definition: >-
+      A spatial model, usually a GAM, of counts along survey segments, corrected for
+      detectability through an offset (area surveyed × detection probability). It maps where
+      animals are, estimates how many there are, and shows where the estimate is uncertain.
+    r: "dsm::dsm()"
+    see: [distance-sampling, gam, offset]
+    learn:
+      - text: "Ana’s notes: What a DSM adds"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#what-a-dsm-adds
+
+  - id: detection-function
+    term: Detection function
+    topic: Detection & abundance
+    definition: >-
+      The probability of detecting an animal as a function of its distance from the line or
+      point, g(y). It usually starts at 1 and falls with distance. Common shapes are
+      half-normal and hazard-rate.
+    r: "Distance::ds(key = \"hr\")"
+    see: [distance-sampling, detection-probability]
+    learn:
+      - text: "Aula 19: Distance sampling"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/distance-sampling
+      - text: "Aula 19: Fit a detection function"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/fit-a-detection-function
+
+  - id: detection-probability
+    term: Detection probability
+    topic: Detection & abundance
+    definition: >-
+      The probability of recording an animal or species that is really there. When it is
+      below 1, a low count can mean few animals, animals that are hard to detect, or both.
+    see: [occupancy, distance-sampling, false-zero]
+    learn:
+      - text: "Aula 19: Counts are rarely complete censuses"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/counts-are-rarely-complete-censuses
+      - text: "Aula 19: Occupancy and detection models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/occupancy-and-detection-models
+
+  - id: deviance
+    term: Deviance
+    topic: GLMs
+    definition: >-
+      A measure of misfit based on the likelihood: how far the model is from one that fits
+      every observation perfectly. It plays the role that the residual sum of squares has in
+      a linear model. Lower means closer to the data.
+    r: "deviance(m)"
+    see: [deviance-explained, likelihood, residual-types]
+    learn:
+      - text: "Ana’s notes: Checking a GLM: residuals, overdispersion and offsets"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#checking-a-glm-residuals-overdispersion-and-offsets
+
+  - id: deviance-explained
+    term: Deviance explained
+    topic: GLMs
+    definition: >-
+      The proportion of the null model’s deviance removed by the predictors: 1 − residual
+      deviance / null deviance. It is similar in spirit to R², and like R² it describes the
+      fitted sample, not performance on new data.
+    see: [deviance, r-squared]
+    learn:
+      - text: "Aulas 16–17: GLM and GAM comparison"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/glm-and-gam-comparison
+      - text: "Ana’s notes: Checking a GLM: residuals, overdispersion and offsets"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#checking-a-glm-residuals-overdispersion-and-offsets
+
+  - id: dispersion-parameter
+    term: Dispersion parameter
+    topic: Distributions & links
+    definition: >-
+      A parameter that sets how much the response varies around its mean, given the family.
+      It is φ in a Gamma GLM and σ² in a Gaussian one; Poisson and binomial GLMs fix it at
+      1. The lectures also use the name for the extra parameter of the negative binomial
+      (θ).
+    r: "summary(m)$dispersion"
+    see: [mean-variance, overdispersion, quasi-likelihood]
+    learn:
+      - text: "Aulas 16–17: Poisson versus negative binomial"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/poisson-versus-negative-binomial
+
+  - id: distance-sampling
+    term: Distance sampling
+    topic: Detection & abundance
+    definition: >-
+      A survey method that records distances from a line or point to each detected animal
+      and uses the drop in detections with distance to estimate how many were missed. Key
+      assumptions: certain detection on the line, accurate distances, and animals detected
+      at their initial location.
+    r: "Distance::ds()"
+    see: [detection-function, dsm]
+    learn:
+      - text: "Aula 19: Distance sampling"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/distance-sampling
+      - text: "Aula 19: Distance-sampling assumptions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/distance-sampling-assumptions
+
+  - id: distributional
+    term: Distributional regression (GAMLSS)
+    topic: Special responses
+    definition: >-
+      Regression in which predictors can affect not only the mean but also other parameters
+      of the response distribution, such as spread, skewness or tail weight. Useful when
+      variability itself is ecologically interesting.
+    r: "gamlss::gamlss()"
+    see: [quantile-regression, heteroscedasticity]
+    learn:
+      - text: "Aula 19: Distributional regression"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/distributional-regression
+      - text: "Aula 19: What GAMLSS adds"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/what-gamlss-adds
+
+  - id: dynamic-report
+    term: Dynamic report
+    topic: Foundations
+    definition: >-
+      A document that keeps text, code and results together, so that figures and numbers are
+      regenerated whenever it is rendered. In this course, reports are written in Quarto
+      (.qmd files).
+    see: [reproducibility]
+    learn:
+      - text: "Aula 21: A dynamic report is an executable argument"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/a-dynamic-report-is-an-executable-argument
+
+  - id: ecological-relevance
+    term: Ecological relevance
+    topic: Foundations
+    definition: >-
+      Whether an effect is large enough to matter for the organisms, system or decision. It
+      is judged from the effect size and biological knowledge, never from the p-value alone.
+    see: [effect-size, statistical-significance]
+    learn:
+      - text: "Aula 21: Statistical and ecological importance can disagree"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/statistical-and-ecological-importance-can-disagree
+      - text: "App: Significance and ecological relevance"
+        url: https://tiagoamarques.github.io/EcologicalRelevance/
+
+  - id: effect-size
+    term: Effect size
+    topic: Foundations
+    definition: >-
+      How big a difference or relationship is, ideally in units with ecological meaning, for
+      example “occurrence was 0.18 higher in restored wetlands”. Always report it with its
+      uncertainty.
+    see: [ecological-relevance, confidence-interval]
+    learn:
+      - text: "Aula 21: Report estimates on an ecological scale"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/report-estimates-on-an-ecological-scale
+      - text: "Ana’s notes: Statistically significant is not the same as important"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#statistically-significant-is-not-the-same-as-important
+      - text: "App: Significance and ecological relevance"
+        url: https://tiagoamarques.github.io/EcologicalRelevance/
+
+  - id: edf
+    term: Effective degrees of freedom (edf)
+    topic: GAMs
+    definition: >-
+      How complex a fitted smooth is after penalisation. An edf near 1 is essentially a
+      straight line; larger values mean more curvature. It cannot exceed the limit set by k.
+    r: "summary(gam_model)"
+    see: [k, smooth, smoothing-parameter]
+    learn:
+      - text: "Aulas 16–17: Basis size and effective degrees of freedom"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/basis-size-and-effective-degrees-of-freedom
+
+  - id: ensemble
+    term: Ensemble model
+    topic: Species distributions
+    definition: >-
+      A combination of predictions from several algorithms or replicate runs, as a simple or
+      weighted average. It reduces dependence on one method, but cannot correct a bias
+      shared by all of them.
+    see: [model-averaging, sdm]
+    learn:
+      - text: "Ana’s notes: Step 4 — Technique"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#step-4-technique
+
+  - id: error-term
+    term: Error term (ε)
+    topic: Linear models
+    definition: >-
+      The part of the response that the model’s mean does not explain: individual
+      differences, unmeasured factors and measurement error. Errors are unknown; residuals
+      are their estimates. Linear-model assumptions concern the errors, not the raw
+      response.
+    see: [residual, linear-model]
+    learn:
+      - text: "Aula 15: Linear-model assumptions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/linear-model-assumptions
+      - text: "Ana’s notes: The equation, slowly"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-equation-slowly
+
+  - id: estimand
+    term: Estimand
+    topic: Foundations
+    definition: >-
+      The exact quantity a study wants to estimate, defined for a clear population, place
+      and time, such as “deer density in the reserve in autumn”. Defining it first guides
+      the design, the model and what counts as a random effect.
+    see: [target-population, fixed-effect]
+    learn:
+      - text: "Aula 19: Heterogeneous detection matters"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/heterogeneous-detection-matters
+
+  - id: eda
+    term: Exploratory data analysis (EDA)
+    topic: Foundations
+    definition: >-
+      Plotting and summarising the data before modelling, to find errors, understand scales
+      and sampling structure, and see possible patterns. It informs the model but does not
+      test hypotheses.
+    see: [tidy-data]
+    learn:
+      - text: "Aula 21: The course workflow is a research workflow"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/the-course-workflow-is-a-research-workflow
+
+  - id: exponential-family
+    term: Exponential family
+    topic: Distributions & links
+    definition: >-
+      The class of distributions on which GLMs are built. It includes the Gaussian, Poisson,
+      binomial and Gamma, whose shared mathematical form allows them to be fitted in the
+      same way. It is not the same thing as the exponential distribution.
+    see: [family, glm]
+    learn:
+      - text: "Ana’s notes: The three parts of a GLM"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-three-parts-of-a-glm
+
+  - id: extrapolation
+    term: Extrapolation
+    topic: Selection & validation
+    definition: >-
+      Predicting outside the conditions used to fit the model, including new combinations of
+      predictors that are each within range. The data offer no support there, and smooths
+      can behave wildly.
+    see: [validation, smooth]
+    learn:
+      - text: "Aulas 16–17: Extrapolation remains dangerous"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/extrapolation-remains-dangerous
+
+  - id: factor
+    term: Factor
+    topic: Linear models
+    definition: >-
+      A categorical predictor, such as habitat type or grazing level. In a model with an
+      intercept, a factor with m levels uses m − 1 coefficients, each one a contrast with
+      the reference level.
+    r: "factor(x)"
+    see: [reference-level, interaction, anova]
+    learn:
+      - text: "Aula 15: Representing grazing intensity"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/representing-grazing-intensity
+      - text: "Ana’s notes: Most classic tests are just linear models"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#most-classic-tests-are-just-linear-models-t14
+
+  - id: fair
+    term: FAIR data
+    topic: Foundations
+    definition: >-
+      Data that are Findable, Accessible, Interoperable and Reusable: documented, licensed
+      and stored so that others can locate, understand and use them.
+    see: [reproducibility, tidy-data]
+    learn:
+      - text: "Aula 21: The course workflow is a research workflow"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/the-course-workflow-is-a-research-workflow
+
+  - id: false-zero
+    term: False zero (non-detection)
+    topic: Special responses
+    definition: >-
+      A zero recorded although the organism was present, because the survey missed it.
+      Repeat surveys help to separate it from true absence. The lecture calls these
+      “sampling zeros”; other authors use that name for zeros arising by chance in the count
+      process, so check the definition.
+    see: [zero-inflated, structural-zero, detection-probability]
+    learn:
+      - text: "Aula 19: Three reasons for zeros"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/three-reasons-for-zeros
+
+  - id: family
+    term: Family (response distribution)
+    topic: Distributions & links
+    definition: >-
+      The probability distribution that describes how the response varies around its mean,
+      given the predictors. Choose it from the values the response can take and how it was
+      sampled, not from the raw histogram alone.
+    r: "glm(…, family = poisson)"
+    see: [mean-variance, link-function, glm]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: Response scale and model structure"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/response-scale-and-model-structure
+      - text: "Aula 21, additional material: Choosing a response distribution"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_powerpoint_material.html#/slide-42
+
+  - id: fitted-value
+    term: Fitted value
+    topic: Linear models
+    definition: >-
+      The mean response that the model estimates for an observation used in the fit.
+      Observed value minus fitted value gives the residual.
+    r: "fitted(m)"
+    see: [residual]
+    learn:
+      - text: "Ana’s notes: The equation, slowly"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-equation-slowly
+
+  - id: fixed-effect
+    term: Fixed effect
+    topic: Mixed models
+    definition: >-
+      A term whose specific coefficients are the scientific target, such as restored versus
+      unrestored wetlands. The question and the design make an effect fixed or random, not
+      the number of levels.
+    see: [random-effect, mixed-model]
+    learn:
+      - text: "Aula 18: Fixed or random?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/fixed-or-random
+
+  - id: gam
+    term: GAM (generalized additive model)
+    topic: GAMs
+    definition: >-
+      A GLM in which one or more straight-line terms are replaced by smooth curves estimated
+      from the data. Use it when a relationship is plausibly curved and there are enough
+      data to support its shape.
+    r: "mgcv::gam(y ~ s(x), method = \"REML\")"
+    see: [smooth, glm, edf]
+    learn:
+      - text: "Aulas 16–17: The GAM extension"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/the-gam-extension
+      - text: "Ana’s notes: GAMs: letting the data draw the curve"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#gams-letting-the-data-draw-the-curve
+      - text: "App: GAM basis functions"
+        url: https://tiagoamarques.github.io/GAMbasisfunctions/
+
+  - id: gamm
+    term: GAMM
+    topic: Mixed models
+    definition: >-
+      A GAM with random effects: smooth curves describe the average relationship, and random
+      effects describe how groups deviate from it.
+    r: "gam(y ~ s(x) + s(site, bs = \"re\"))"
+    see: [gam, random-effect, mixed-model]
+    learn:
+      - text: "Aula 18: GAMM structure"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/gamm-structure
+      - text: "Aula 18: Random effects in mgcv"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/mgcv-random-effects
+
+  - id: gamma-distribution
+    term: Gamma distribution
+    topic: Distributions & links
+    definition: >-
+      A distribution for strictly positive continuous values, often right-skewed, such as
+      body weight. Its variance is φμ², so the standard deviation grows in proportion to the
+      mean. The course uses a log link; R’s default is the reciprocal link.
+    r: "family = Gamma(link = \"log\")"
+    see: [gamma, reciprocal-link, tweedie]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: A Gamma GLM for abundance"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/a-gamma-glm-for-abundance
+
+  - id: gamma
+    term: Gamma GLM
+    topic: GLMs
+    definition: >-
+      A model for strictly positive, continuous and often right-skewed responses, such as
+      body weight. With a log link, exp(β) is a ratio of expected values. It cannot handle
+      exact zeros.
+    r: "glm(y ~ x, family = Gamma(link = \"log\"))"
+    see: [gamma-distribution, log-link, tweedie]
+    learn:
+      - text: "Aulas 16–17: A Gamma GLM for abundance"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/a-gamma-glm-for-abundance
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+
+  - id: gaussian
+    term: Gaussian (normal) distribution
+    topic: Distributions & links
+    definition: >-
+      A symmetric, bell-shaped distribution for continuous values that can be any real
+      number. Its variance (σ²) is constant: it does not depend on the mean. With an
+      identity link, a Gaussian GLM is the linear model. The assumption concerns the errors,
+      not the raw response.
+    r: "family = gaussian(link = \"identity\")"
+    see: [linear-model, identity-link, qq-plot]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aula 15: Linear-model assumptions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/linear-model-assumptions
+
+  - id: gee
+    term: GEE (generalized estimating equations)
+    topic: Mixed models
+    definition: >-
+      A method for grouped data that estimates population-averaged effects directly, using a
+      working correlation structure and robust standard errors rather than random effects.
+    r: "geepack::geeglm()"
+    see: [conditional-marginal, glmm]
+    learn:
+      - text: "Aula 18: Population-averaged effects and GEEs"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/population-averaged-effects
+
+  - id: glm
+    term: GLM (generalized linear model)
+    topic: GLMs
+    definition: >-
+      An extension of the linear model with three parts: a response distribution (family), a
+      linear predictor and a link function. It allows responses such as counts, yes/no
+      outcomes and positive measurements.
+    r: "glm(y ~ x, family = …)"
+    see: [family, linear-predictor, link-function]
+    learn:
+      - text: "Aulas 16–17: The three parts of a GLM"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/the-three-parts-of-a-glm
+      - text: "Ana’s notes: The three parts of a GLM"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-three-parts-of-a-glm
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: glmm
+    term: GLMM
+    topic: Mixed models
+    definition: >-
+      A GLM with random effects added on the link scale. It suits grouped data with a
+      non-Gaussian response, such as repeated presence/absence visits to the same wetlands.
+    r: "lme4::glmer()"
+    see: [glm, random-effect, conditional-marginal]
+    learn:
+      - text: "Aula 18: GLMM structure"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/glmm-structure
+
+  - id: heteroscedasticity
+    term: Heteroscedasticity
+    topic: Linear models
+    definition: >-
+      Error variance that is not constant, often seen as a funnel in the residual plot. The
+      opposite, constant variance, is homoscedasticity. In a linear model it makes the usual
+      standard errors unreliable.
+    r: "plot(m, which = 3)"
+    see: [residual, distributional, gamma]
+    learn:
+      - text: "Aula 15: Scale-location plot"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/scale-location-plot
+      - text: "Ana’s notes: The equation, slowly"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-equation-slowly
+
+  - id: hmm
+    term: Hidden Markov model (HMM)
+    topic: Space, time & movement
+    definition: >-
+      A model in which an unobserved state, such as foraging or travelling, changes over
+      time with certain transition probabilities and shapes what we observe. The states are
+      statistical movement modes; naming them as behaviours needs ecological knowledge.
+    r: "moveHMM; momentuHMM"
+    see: [state-space, step-length, latent-variable]
+    learn:
+      - text: "Aula 19: Hidden Markov models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/hidden-markov-models
+      - text: "Aula 19: Interpreting HMM states carefully"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/interpreting-hmm-states-carefully
+
+  - id: hierarchical
+    term: Hierarchical model
+    topic: Detection & abundance
+    definition: >-
+      A model built in linked levels, typically an ecological process (what is really there)
+      and an observation process (what we record). Occupancy, N-mixture and state-space
+      models follow this logic.
+    see: [latent-variable, observation-process]
+    learn:
+      - text: "Aula 19: Density models are hierarchical observation models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/density-models-are-hierarchical-observation-models
+
+  - id: home-range
+    term: Home range
+    topic: Space, time & movement
+    definition: >-
+      The area an animal uses in its normal activities. The related utilisation distribution
+      describes how intensively each part is used. Kernel estimates depend on the chosen
+      bandwidth and on autocorrelation among locations.
+    see: [rsf, autocorrelation]
+    learn:
+      - text: "Aula 19: Home range and utilization distributions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/home-range-and-utilization-distributions
+
+  - id: hurdle
+    term: Hurdle model
+    topic: Special responses
+    definition: >-
+      A two-part model for data with many zeros. One part models zero versus positive; the
+      other models the size of the positive values with a zero-truncated distribution. All
+      zeros belong to the first part.
+    r: "glmmTMB(family = truncated_nbinom2, ziformula = ~ x)"
+    see: [zero-inflated, zero-truncated]
+    learn:
+      - text: "Aula 19: Hurdle model"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/hurdle-model
+      - text: "Aula 19: Zero-inflated and hurdle models ask different questions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/zi-hurdle-main
+
+  - id: identity-link
+    term: Identity link
+    topic: Distributions & links
+    definition: >-
+      g(μ) = μ: the mean equals the linear predictor, so coefficients are differences in the
+      units of the response. It is the default for the Gaussian. It sets no limits on fitted
+      means, so with counts or probabilities it can predict impossible values.
+    r: "gaussian(link = \"identity\")"
+    see: [gaussian, linear-model, link-function]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "Aulas 16–17: The linear model is already a GLM"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/the-linear-model-is-already-a-glm
+
+  - id: independence
+    term: Independence
+    topic: Linear models
+    definition: >-
+      The assumption that, given the predictors, the error of one observation says nothing
+      about the error of another. It is judged mainly from how data were collected; repeated
+      visits, nearby sites and time series often break it.
+    see: [pseudoreplication, autocorrelation, mixed-model]
+    learn:
+      - text: "Aula 18: The independence assumption"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/the-independence-assumption
+      - text: "Aula 15: Independence needs design information"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/independence-needs-design-information
+
+  - id: intensity
+    term: Intensity (λ)
+    topic: Space, time & movement
+    definition: >-
+      The expected number of points per unit area near a location. It can vary over space
+      with covariates. It is not a probability and can be greater than 1.
+    see: [point-process, csr]
+    learn:
+      - text: "Aula 19: The intensity function"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/the-intensity-function
+
+  - id: interaction
+    term: Interaction
+    topic: Linear models
+    definition: >-
+      When the effect of one predictor depends on the value of another, for example an area
+      effect that differs among grazing levels. If the interaction is in the model, keep its
+      main effects too.
+    r: "y ~ a * b"
+    see: [coefficient, factor]
+    learn:
+      - text: "Aula 15: Hierarchy matters"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/hierarchy-matters
+      - text: "Ana’s notes: Interactions: different lines for different groups"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#interactions-different-lines-for-different-groups
+
+  - id: intercept
+    term: Intercept (β₀)
+    topic: Linear models
+    definition: >-
+      The expected value of the linear predictor when all numeric predictors are 0 and all
+      factors are at their reference level. It may have no biological meaning if zero lies
+      outside the data; centring predictors can help.
+    see: [coefficient, reference-level, centring]
+    learn:
+      - text: "Ana’s notes: The words you need"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-words-you-need
+
+  - id: its
+    term: Interrupted time series
+    topic: Space, time & movement
+    definition: >-
+      An analysis of a known intervention that models the trend before it and then estimates
+      changes in level and slope afterwards. Other events at the same time may explain the
+      change, so the effect is not automatically causal.
+    see: [autocorrelation, confounding]
+    learn:
+      - text: "Aula 19: Interrupted time series"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/interrupted-time-series
+
+  - id: icc
+    term: Intraclass correlation (ICC)
+    topic: Mixed models
+    definition: >-
+      In a Gaussian random-intercept model, the share of the variation left after the fixed
+      effects that lies between groups: σ²<sub>group</sub> / (σ²<sub>group</sub> + σ²). It
+      is also the expected correlation between two observations from the same group.
+    see: [random-intercept, variance-components]
+    learn:
+      - text: "Aula 18: Intraclass correlation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/intraclass-correlation
+
+  - id: inverse-link
+    term: Inverse link function (g⁻¹)
+    topic: Distributions & links
+    definition: >-
+      The function that undoes the link and returns to the response scale: μ =
+      g<sup>−1</sup>(η). It is the exponential for a log link and the logistic curve for a
+      logit link. Not to be confused with the reciprocal link, which R calls “inverse”.
+    r: "m$family$linkinv(eta)"
+    see: [link-scale, reciprocal-link]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "Aulas 16–17: Predictions from the three models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/predictions-from-the-three-models
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: k
+    term: k (basis dimension)
+    topic: GAMs
+    definition: >-
+      The upper limit on how flexible a smooth can be, chosen by the analyst. If k is too
+      small, real structure is missed; if it is generous, the penalty should still prevent
+      needless wiggles.
+    r: "gam.check(m); k.check(m)"
+    see: [edf, basis-function, smoothing-parameter]
+    learn:
+      - text: "Aulas 16–17: Basis size and effective degrees of freedom"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/basis-size-and-effective-degrees-of-freedom
+      - text: "Aulas 16–17: GAM diagnostics"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/gam-diagnostics
+      - text: "App: GAM basis functions"
+        url: https://tiagoamarques.github.io/GAMbasisfunctions/
+
+  - id: latent-variable
+    term: Latent variable
+    topic: Detection & abundance
+    definition: >-
+      A quantity that exists in the model but is not observed directly, such as true
+      abundance, occupancy or behavioural state. It is inferred from the data and the
+      model’s assumptions.
+    see: [hierarchical, hmm, occupancy]
+    learn:
+      - text: "Aula 19: Repeated unmarked counts"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/repeated-unmarked-counts
+      - text: "Aula 19: Hidden Markov models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/hidden-markov-models
+
+  - id: least-squares
+    term: Least squares
+    topic: Linear models
+    definition: >-
+      The method that fits a linear model by choosing the coefficients that minimise the sum
+      of squared residuals. With independent Gaussian errors of constant variance, it gives
+      the same coefficients as maximum likelihood.
+    r: "lm()"
+    see: [residual, likelihood]
+    learn:
+      - text: "Ana’s notes: The equation, slowly"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-equation-slowly
+
+  - id: leverage
+    term: Leverage
+    topic: Selection & validation
+    definition: >-
+      How unusual an observation’s predictor values are. A high-leverage point can pull the
+      fitted line, but it is influential only if the fit really changes when it is removed.
+    r: "hatvalues(m)"
+    see: [cooks-distance]
+    learn:
+      - text: "Aula 15: Leverage and influence"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/leverage-and-influence
+
+  - id: likelihood
+    term: Likelihood
+    topic: Foundations
+    definition: >-
+      How probable (or how dense, for continuous data) the observed data are for given
+      parameter values, seen as a function of the parameters. Maximum likelihood chooses the
+      values that make the data most probable. It is not the probability that the model is
+      true.
+    r: "logLik(m)"
+    see: [aic, deviance, bayesian]
+    learn:
+      - text: "Ana’s notes: Way 2 to choose: AIC"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#way-2-to-choose-aic
+      - text: "App: MCMC for Bayesian inference"
+        url: https://tiagoamarques.github.io/EcologicalMCMC/
+
+  - id: linear-model
+    term: Linear model (LM)
+    topic: Linear models
+    definition: >-
+      A model in which the mean response is a sum of coefficients times predictors, plus
+      independent Gaussian errors with constant variance. “Linear” refers to the
+      coefficients, so log(area) or x² can still be used as predictors.
+    r: "lm(y ~ x)"
+    see: [glm, least-squares, error-term]
+    learn:
+      - text: "Aula 15: Linear-model assumptions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/linear-model-assumptions
+      - text: "Aula 15: A model is an ecological claim"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/a-model-is-an-ecological-claim
+      - text: "App: Simple regression"
+        url: https://tiagoamarques.github.io/IllustratingSimpleRegression/
+
+  - id: linear-predictor
+    term: Linear predictor (η)
+    topic: GLMs
+    definition: >-
+      The sum β<sub>0</sub> + β<sub>1</sub>x<sub>1</sub> + …, which can take any real value.
+      The link function connects it to the mean of the response.
+    r: "predict(m, type = \"link\")"
+    see: [link-function, link-scale]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: link-function
+    term: Link function
+    topic: Distributions & links
+    definition: >-
+      The function g that connects the mean response to the linear predictor: g(μ) = η. It
+      transforms the mean, not the data, and is chosen to keep fitted means within valid
+      limits and to give coefficients a useful meaning.
+    see: [identity-link, log-link, logit-link, inverse-link]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: link-scale
+    term: Link scale and response scale
+    topic: GLMs
+    definition: >-
+      The link scale is where the model adds up its terms, for example log-abundance. The
+      response scale has the original units, for example birds. Interpret and communicate
+      predictions on the response scale.
+    r: "predict(m, type = \"response\")"
+    see: [link-function, log-link, odds]
+    learn:
+      - text: "Aulas 16–17: Coefficients on two scales"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/coefficients-on-two-scales
+      - text: "Aulas 16–17: Why use the link scale for intervals?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-scale-intervals
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: lmm
+    term: LMM (linear mixed model)
+    topic: Mixed models
+    definition: >-
+      A linear model with a Gaussian response that includes both fixed and random effects,
+      for grouped or repeated measurements.
+    r: "lme4::lmer(y ~ x + (1 | group))"
+    see: [mixed-model, random-intercept, reml]
+    learn:
+      - text: "Aula 18: Random-intercept LMM"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/random-intercept-lmm
+
+  - id: log-link
+    term: Log link
+    topic: Distributions & links
+    definition: >-
+      g(μ) = log(μ). Fitted means are always positive, and effects multiply on the response
+      scale: exp(β) is the ratio of expected values for a one-unit increase in the
+      predictor. It is the usual link for Poisson, negative binomial, Gamma and Tweedie
+      models.
+    r: "poisson(link = \"log\")"
+    see: [link-function, poisson, gamma]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "Aulas 16–17: Coefficients on two scales"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/coefficients-on-two-scales
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: logit-link
+    term: Logit link
+    topic: Distributions & links
+    definition: >-
+      g(μ) = log[μ / (1 − μ)], the logarithm of the odds. Its inverse, the logistic curve,
+      keeps fitted means between 0 and 1, and exp(β) is an odds ratio. It is the usual link
+      for binomial and beta models.
+    r: "qlogis(p); plogis(eta)"
+    see: [odds, binomial-distribution, link-function]
+    learn:
+      - text: "Aulas 16–17: Link functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/link-functions
+      - text: "Aulas 16–17: Link-scale interpretation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/optional-note-link-scale-interpretation
+      - text: "App: GLM link functions"
+        url: https://tiagoamarques.github.io/GLMLinkFunctions/
+
+  - id: mae
+    term: MAE (mean absolute error)
+    topic: Selection & validation
+    definition: >-
+      The average size of the prediction errors, ignoring their sign, in the units of the
+      response. A few large errors affect it less than they affect the RMSE.
+    r: "mean(abs(obs - pred))"
+    see: [rmse, validation]
+    learn:
+      - text: "Aula 15: What should we measure?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/what-should-we-measure
+
+  - id: mcmc
+    term: MCMC
+    topic: Foundations
+    definition: >-
+      Markov chain Monte Carlo: algorithms that draw a long sequence of values from a
+      posterior distribution that is hard to calculate directly. Check that the chains have
+      converged before using the draws.
+    see: [bayesian]
+    learn:
+      - text: "App: MCMC for Bayesian inference"
+        url: https://tiagoamarques.github.io/EcologicalMCMC/
+
+  - id: mean-variance
+    term: Mean–variance relationship
+    topic: Distributions & links
+    definition: >-
+      How the variance of the response changes with its mean in each family: constant for
+      the Gaussian, μ for the Poisson, proportional to μ² for the Gamma. Choosing a family
+      means choosing this relationship. Check it by plotting Pearson residuals against
+      fitted values.
+    r: "poisson()$variance"
+    see: [family, dispersion-parameter, residual-types]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: Pearson residuals versus fitted values"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/pearson-residuals-versus-fitted-values
+
+  - id: mixed-model
+    term: Mixed model
+    topic: Mixed models
+    definition: >-
+      Any model with both fixed and random effects. It represents the dependence among
+      observations that share a group. LMMs, GLMMs and GAMMs differ in the response and the
+      shape of the relationship, not in the reason for grouping.
+    see: [lmm, glmm, gamm]
+    learn:
+      - text: "Aula 18: Three sources of variation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/three-sources-of-variation
+      - text: "Aula 18: Choosing the model class"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/choosing-the-model-class
+
+  - id: model-averaging
+    term: Model averaging
+    topic: Selection & validation
+    definition: >-
+      Combining predictions from several supported models, weighted for example by Akaike
+      weights, so that uncertainty about which model is best is included. Averaging
+      coefficients is risky when their meaning changes among models.
+    see: [akaike-weight, ensemble]
+    learn:
+      - text: "Aula 15: Model averaging"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/model-averaging
+
+  - id: multinomial-distribution
+    term: Multinomial distribution
+    topic: Distributions & links
+    definition: >-
+      The distribution of how n independent trials fall into three or more exclusive
+      categories, such as behaviours. Each category has its own probability, and these add
+      up to 1. With only two categories it becomes the binomial.
+    r: "nnet::multinom()"
+    see: [multinomial, baseline-logit, binomial-distribution]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+
+  - id: multinomial
+    term: Multinomial regression
+    topic: GLMs
+    definition: >-
+      A model for a response with three or more unordered categories, such as foraging,
+      travelling or socialising. Each category is compared with a reference category.
+    r: "nnet::multinom()"
+    see: [multinomial-distribution, baseline-logit, reference-level]
+    learn:
+      - text: "Aulas 16–17: Whale behavioural states: multinomial response"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/extra-multinomial
+
+  - id: negative-binomial
+    term: Negative binomial distribution
+    topic: Distributions & links
+    definition: >-
+      A distribution for counts that vary more than the Poisson allows. In its common form
+      the variance is μ + μ²/θ; a small θ means strong overdispersion, and as θ grows the
+      distribution approaches the Poisson. The usual link is the log.
+    r: "MASS::glm.nb()"
+    see: [overdispersion, poisson-distribution, quasi-likelihood]
+    learn:
+      - text: "Aulas 16–17: Poisson versus negative binomial"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/poisson-versus-negative-binomial
+
+  - id: nested-crossed
+    term: Nested and crossed factors
+    topic: Mixed models
+    definition: >-
+      Nested: each lower-level unit belongs to only one higher-level unit, such as quadrats
+      within sites. Crossed: levels combine, such as observers who each visit several sites.
+      This describes the sampling design; it is not a modelling preference.
+    r: "(1 | site/quadrat); (1 | site) + (1 | observer)"
+    see: [random-effect]
+    learn:
+      - text: "Aula 18: Nested and crossed effects"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/nested-and-crossed-effects
+
+  - id: nested-models
+    term: Nested models
+    topic: Selection & validation
+    definition: >-
+      Two models where the simpler one is the larger one with some terms removed or fixed.
+      They can be compared with an F-test or a likelihood-ratio test; AIC does not need
+      nesting. Not to be confused with nested factors.
+    r: "anova(small, big)"
+    see: [aic, nested-crossed]
+    learn:
+      - text: "Aula 15: Tests for whole terms"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/tests-for-whole-terms
+
+  - id: niche
+    term: Niche (fundamental and realised)
+    topic: Species distributions
+    definition: >-
+      The fundamental niche is the set of environmental conditions in which a species can
+      persist. The realised niche is the part it actually occupies, limited by other species
+      and often by access. Occurrence records usually reflect only the realised niche.
+    see: [bam, sdm]
+    learn:
+      - text: "Ana’s notes: Ecological niche"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#ecological-niche
+
+  - id: n-mixture
+    term: N-mixture model
+    topic: Detection & abundance
+    definition: >-
+      A model that uses repeated counts of unmarked animals to separate true abundance at
+      each site from detection probability. Results depend strongly on closure and on the
+      chosen abundance distribution.
+    r: "unmarked::pcount()"
+    see: [closure, occupancy, hierarchical]
+    learn:
+      - text: "Aula 19: Repeated unmarked counts"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/repeated-unmarked-counts
+
+  - id: hypothesis-null
+    term: Null hypothesis (H₀)
+    topic: Foundations
+    definition: >-
+      The statement that a test tries to reject, usually “no difference” or “no effect”.
+      Failing to reject it does not show that it is true: the sample may simply be too small
+      or too variable.
+    see: [p-value, type-errors]
+    learn:
+      - text: "Ana’s notes: What is a statistical test?"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#what-is-a-statistical-test-t05
+      - text: "Aula 15: Coefficient p-values"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/coefficient-p-values
+      - text: "App: Hypothesis testing"
+        url: https://tiagoamarques.github.io/illustratingNHST/
+
+  - id: observation-process
+    term: Observation process
+    topic: Detection & abundance
+    definition: >-
+      How the ecological reality becomes data: who surveyed, when, with what effort and with
+      what chance of missing things. Ignoring it can turn sampling patterns into false
+      ecological patterns.
+    see: [detection-probability, hierarchical, sampling-bias]
+    learn:
+      - text: "Aula 21: One language connected the course"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/one-language-connected-the-course
+      - text: "Aula 19: Density models are hierarchical observation models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/density-models-are-hierarchical-observation-models
+
+  - id: occupancy
+    term: Occupancy model
+    topic: Detection & abundance
+    definition: >-
+      A model that uses repeat surveys to separate the probability that a site is occupied
+      (ψ) from the probability of detecting the species when present (p). It assumes closure
+      and no false detections.
+    r: "unmarked::occu()"
+    see: [detection-probability, closure, false-zero]
+    learn:
+      - text: "Aula 19: Occupancy and detection models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/occupancy-and-detection-models
+
+  - id: odds
+    term: Odds and odds ratio
+    topic: GLMs
+    definition: >-
+      Odds are p / (1 − p): a probability of 0.8 gives odds of 4. With a logit link, exp(β)
+      is an odds ratio, the factor by which the odds are multiplied per unit of the
+      predictor. It is not a ratio of probabilities.
+    r: "exp(coef(m))"
+    see: [logit-link, binomial]
+    learn:
+      - text: "Aulas 16–17: Binomial interpretation and recovery"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/binomial-interpretation-and-recovery
+      - text: "Aulas 16–17: Link-scale interpretation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/optional-note-link-scale-interpretation
+
+  - id: offset
+    term: Offset
+    topic: GLMs
+    definition: >-
+      A term with its coefficient fixed at 1 that accounts for known differences in effort,
+      such as transect length, time or area. With a log link, include the log of effort; the
+      model then describes a rate.
+    r: "+ offset(log(effort))"
+    see: [poisson, dsm]
+    learn:
+      - text: "Aula 19: Offsets and exposure"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/offsets-exposure
+
+  - id: overdispersion
+    term: Overdispersion
+    topic: GLMs
+    definition: >-
+      More variation than the chosen distribution allows, for example counts whose variance
+      exceeds the Poisson mean. If ignored, standard errors are too small. As a quick check,
+      the sum of squared Pearson residuals divided by the residual df should be close to 1.
+    see: [negative-binomial, quasi-likelihood, dispersion-parameter]
+    learn:
+      - text: "Aulas 16–17: Poisson overdispersion"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/optional-note-poisson-overdispersion
+      - text: "Ana’s notes: Checking a GLM: residuals, overdispersion and offsets"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#checking-a-glm-residuals-overdispersion-and-offsets
+
+  - id: overfitting
+    term: Overfitting
+    topic: Selection & validation
+    definition: >-
+      Fitting the noise of one sample as if it were a pattern. The model looks excellent on
+      the data used to fit it and predicts new data badly.
+    see: [cross-validation, parsimony, penalised]
+    learn:
+      - text: "Aula 15: In-sample fit is optimistic"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/in-sample-fit-is-optimistic
+      - text: "Aulas 16–17: Smoothness and overfitting"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/smoothness-and-overfitting
+
+  - id: parsimony
+    term: Parsimony
+    topic: Selection & validation
+    definition: >-
+      Preferring the simplest model that serves the purpose adequately. Complexity should be
+      added for a reason: a sampling mechanism, an ecological process or a persistent
+      diagnostic failure.
+    see: [aic, overfitting]
+    learn:
+      - text: "Aula 19: Complexity must be justified"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/complexity-must-be-justified
+
+  - id: partial-effect
+    term: Partial effect
+    topic: GAMs
+    definition: >-
+      The contribution of one smooth to the linear predictor, shown on the link scale and
+      centred around zero. It shows the shape of the relationship, not the predicted
+      response itself.
+    r: "plot(gam_model)"
+    see: [smooth, link-scale]
+    learn:
+      - text: "Aulas 16–17: The estimated smooth"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/the-estimated-smooth
+
+  - id: partial-pooling
+    term: Partial pooling (shrinkage)
+    topic: Mixed models
+    definition: >-
+      Each group’s estimate is a compromise between its own data and the overall mean.
+      Groups with few or noisy data are pulled more strongly towards the mean. This usually
+      improves predictions.
+    r: "ranef(m)"
+    see: [random-effect, penalised]
+    learn:
+      - text: "Aula 18: Partial pooling"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/partial-pooling
+
+  - id: penalised
+    term: Penalised regression
+    topic: Special responses
+    definition: >-
+      Regression that discourages large coefficients, accepting some bias in exchange for
+      more stable predictions. Ridge shrinks all coefficients, LASSO can set some exactly to
+      zero, and elastic net mixes both. The penalty strength (λ) is usually chosen by
+      cross-validation.
+    r: "glmnet::cv.glmnet()"
+    see: [collinearity, overfitting, smoothing-parameter]
+    learn:
+      - text: "Aula 19: Penalized regression: why shrink coefficients?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/penalized-regression-why-shrink-coefficients
+      - text: "Aula 19: Ridge, LASSO and elastic net"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/ridge-lasso-and-elastic-net
+
+  - id: point-process
+    term: Point process
+    topic: Space, time & movement
+    definition: >-
+      A model for data in which the locations themselves are the response, such as nests or
+      trees in a plot. It describes how intensity varies in space and whether points attract
+      or repel each other.
+    r: "spatstat::ppm()"
+    see: [intensity, csr, presence-only]
+    learn:
+      - text: "Aula 19: Point patterns: when locations are the response"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/point-patterns-when-locations-are-the-response
+      - text: "Aula 19: First-order and second-order structure"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/first-order-and-second-order-structure
+
+  - id: poisson-distribution
+    term: Poisson distribution
+    topic: Distributions & links
+    definition: >-
+      A distribution for counts (0, 1, 2, …) with no fixed upper limit, such as moths per
+      trap-night. A single parameter, μ, is both the mean and the variance, so there is no
+      separate control over spread. The usual link is the log.
+    r: "family = poisson(link = \"log\")"
+    see: [poisson, mean-variance, negative-binomial]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: Why the bird response is not Poisson"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/why-the-bird-response-is-not-poisson
+
+  - id: poisson
+    term: Poisson GLM
+    topic: GLMs
+    definition: >-
+      The basic GLM for counts, usually with a log link, so exp(β) is a ratio of expected
+      counts. Always check for overdispersion, which is common in ecological counts, and use
+      an offset if effort differs. Averages of counts are not Poisson.
+    r: "glm(y ~ x, family = poisson)"
+    see: [poisson-distribution, overdispersion, offset]
+    learn:
+      - text: "Aulas 16–17: Distribution choice"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/distribution-choice
+      - text: "Aulas 16–17: Why the bird response is not Poisson"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/why-the-bird-response-is-not-poisson
+
+  - id: power
+    term: Power
+    topic: Foundations
+    definition: >-
+      The probability that a test rejects the null hypothesis when a specified effect really
+      exists: 1 − the Type II error rate. It increases with sample size and effect size, and
+      decreases with variability.
+    r: "power.t.test()"
+    see: [type-errors, p-value]
+    learn:
+      - text: "Aula 15: Limits of p-value selection"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/limits-of-p-value-selection
+      - text: "App: Simple regression"
+        url: https://tiagoamarques.github.io/IllustratingSimpleRegression/
+      - text: "App: Hypothesis testing"
+        url: https://tiagoamarques.github.io/illustratingNHST/
+
+  - id: prediction-interval
+    term: Prediction interval
+    topic: Selection & validation
+    definition: >-
+      A range expected to contain a future individual observation. It is wider than a
+      confidence interval for the mean because it also includes the variation among
+      individuals.
+    r: "predict(m, interval = \"prediction\")"
+    see: [confidence-interval, validation]
+    learn:
+      - text: "Aula 18: GLMM predictions at two levels"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/glmm-predictions-at-two-levels
+
+  - id: predictor
+    term: Predictor (covariate)
+    topic: Linear models
+    definition: >-
+      A variable used to explain or predict the response. It is also called an explanatory
+      or independent variable. Association with the response does not make it a cause.
+    r: "y ~ predictor"
+    see: [response-variable, factor]
+    learn:
+      - text: "Ana’s notes: The words you need"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-words-you-need
+
+  - id: presence-only
+    term: Presence-only data
+    topic: Species distributions
+    definition: >-
+      Records of where a species was found, with no information on where it was looked for
+      and not found, as in museum collections and much citizen science. The pattern mixes
+      where the species is with where people searched.
+    see: [pseudo-absence, sampling-bias, point-process]
+    learn:
+      - text: "Aula 19: Presence-only data and point processes"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/presence-only-data-and-point-processes
+      - text: "Ana’s notes: Types of data"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#types-of-data
+
+  - id: pseudo-absence
+    term: Pseudo-absence and background points
+    topic: Species distributions
+    definition: >-
+      Locations generated by the analyst to contrast with presences. Pseudo-absences stand
+      in for absences; background points describe the environment available. Neither is an
+      observed absence, and results depend on where they are placed.
+    see: [presence-only, sdm]
+    learn:
+      - text: "Ana’s notes: Types of data"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#types-of-data
+
+  - id: pseudoreplication
+    term: Pseudoreplication
+    topic: Mixed models
+    definition: >-
+      Treating non-independent measurements as if they were independent replicates. Twenty
+      samples from each of five ponds give 100 rows, but only five independent ponds for a
+      pond-level treatment. Uncertainty is then underestimated.
+    see: [sampling-unit, independence, random-effect]
+    learn:
+      - text: "Aula 18: Pseudoreplication"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/pseudoreplication
+
+  - id: p-value
+    term: p-value
+    topic: Foundations
+    definition: >-
+      The probability, if the null hypothesis and the other model assumptions were true, of
+      a test statistic at least as extreme as the one observed. It is not the probability
+      that the null hypothesis is true, and it does not measure the size of an effect.
+    see: [hypothesis-null, effect-size, statistical-significance]
+    learn:
+      - text: "Aula 21: A p-value answers a narrow question"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/a-p-value-answers-a-narrow-question
+      - text: "Ana’s notes: What is a statistical test?"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#what-is-a-statistical-test-t05
+      - text: "App: Hypothesis testing"
+        url: https://tiagoamarques.github.io/illustratingNHST/
+
+  - id: qq-plot
+    term: Q–Q plot
+    topic: Selection & validation
+    definition: >-
+      A plot of ordered residuals against the values expected under a reference
+      distribution, usually the normal. Points near the line support the assumption; strong
+      departures at the ends show unusual tails.
+    r: "plot(m, which = 2)"
+    see: [residual, gaussian]
+    learn:
+      - text: "Aula 15: Normal Q-Q plot"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/normal-q-q-plot
+
+  - id: quantile-regression
+    term: Quantile regression
+    topic: Special responses
+    definition: >-
+      Regression for a chosen quantile of the response, such as the median or the 90th
+      percentile, instead of the mean. It can show, for example, that food limits the
+      largest body sizes more than the typical ones.
+    r: "quantreg::rq(tau = 0.9)"
+    see: [distributional]
+    learn:
+      - text: "Aula 19: Quantile regression"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/quantile-regression
+      - text: "Aula 19: Quantiles are conditional summaries"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/quantiles-are-conditional-summaries
+
+  - id: quasi-likelihood
+    term: Quasi-likelihood (quasi-Poisson)
+    topic: Distributions & links
+    definition: >-
+      An approach that specifies the mean and variance but not a full distribution.
+      Quasi-Poisson uses variance φμ: the coefficients equal those of the Poisson GLM, and
+      the standard errors are multiplied by √φ. There is no true likelihood, so there is no
+      AIC.
+    r: "family = quasipoisson"
+    see: [overdispersion, dispersion-parameter, negative-binomial]
+
+  - id: r-squared
+    term: R² and adjusted R²
+    topic: Selection & validation
+    definition: >-
+      R² is the proportion of variation in the response explained by a linear model in the
+      fitted sample. It never falls when a term is added. Adjusted R² penalises extra
+      coefficients. Neither shows that the model is valid or predicts well.
+    r: "summary(m)"
+    see: [deviance-explained, validation]
+    learn:
+      - text: "Aula 15: R-squared and adjusted R-squared"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/optional-note-r-squared-and-adjusted-r-squared
+
+  - id: random-effect
+    term: Random effect
+    topic: Mixed models
+    definition: >-
+      Group-specific deviations, such as those of ponds or observers, treated as draws from
+      a common distribution. The model estimates how much groups vary rather than a separate
+      free coefficient for each. “Random” does not mean chosen at random or unimportant.
+    r: "(1 | group)"
+    see: [fixed-effect, random-intercept, partial-pooling]
+    learn:
+      - text: "Aula 18: Fixed or random?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/fixed-or-random
+      - text: "Aula 18: Three sources of variation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/three-sources-of-variation
+
+  - id: random-intercept
+    term: Random intercept
+    topic: Mixed models
+    definition: >-
+      A random effect that lets each group have its own baseline while sharing the same
+      slope. In an LMM, the group lines are parallel.
+    r: "(1 | group)"
+    see: [random-slope, icc]
+    learn:
+      - text: "Aula 18: Random-intercept LMM"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/random-intercept-lmm
+
+  - id: random-slope
+    term: Random slope
+    topic: Mixed models
+    definition: >-
+      A random effect that lets the effect of a predictor differ among groups. The predictor
+      must vary within groups, with enough observations in each.
+    r: "(x | group)"
+    see: [random-intercept, singular-fit]
+    learn:
+      - text: "Aula 18: Random slopes"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/random-slopes
+      - text: "Aula 18: Random-slope design requirements"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/random-slope-design-requirements
+
+  - id: reciprocal-link
+    term: Reciprocal link (“inverse” in R)
+    topic: Distributions & links
+    definition: >-
+      g(μ) = 1/μ, R’s default for the Gamma. Coefficients are hard to read, because a
+      positive β lowers the mean, and the link does not guarantee positive fitted means. A
+      log link is often preferred. Not to be confused with the inverse link function,
+      g<sup>−1</sup>.
+    r: "Gamma(link = \"inverse\")"
+    see: [gamma-distribution, inverse-link, log-link]
+    learn:
+      - text: "Aulas 16–17: Predictions from the three models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/predictions-from-the-three-models
+
+  - id: reference-level
+    term: Reference level
+    topic: Linear models
+    definition: >-
+      The level of a factor with which the other levels are compared. R uses the first
+      level, alphabetical by default. Changing it changes the coefficients shown, but not
+      the fitted values.
+    r: "relevel(f, ref = \"light\")"
+    see: [factor, intercept]
+    learn:
+      - text: "Ana’s notes: Most classic tests are just linear models"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#most-classic-tests-are-just-linear-models-t14
+      - text: "Aulas 16–17: Grazing contrasts as ratios"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/grazing-contrasts-as-ratios
+
+  - id: reml
+    term: REML
+    topic: Mixed models
+    definition: >-
+      Restricted maximum likelihood, used to estimate variances in LMMs and smoothness in
+      GAMs. In LMMs it reduces the bias of variance estimates. To compare LMMs with
+      different fixed effects, fit them with ML, then refit the chosen one with REML.
+    r: "method = \"REML\""
+    see: [likelihood, variance-components, smoothing-parameter]
+    learn:
+      - text: "Aula 18: Comparing mixed models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/comparing-mixed-models
+      - text: "Aulas 16–17: A Gamma GAM for abundance"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/a-gamma-gam-for-abundance
+
+  - id: reproducibility
+    term: Reproducibility
+    topic: Foundations
+    definition: >-
+      The ability of someone else to obtain the same results from the same data and code. It
+      makes errors easier to find, but does not guarantee that the analysis is correct.
+    see: [dynamic-report, fair]
+    learn:
+      - text: "Aula 21: Reproducible does not mean correct"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/reproducible-does-not-mean-correct
+
+  - id: residual
+    term: Residual
+    topic: Linear models
+    definition: >-
+      Observed value minus fitted value. Plots of residuals reveal curves, funnels, clusters
+      and outliers that the model has not captured.
+    r: "residuals(m)"
+    see: [fitted-value, residual-types, error-term]
+    learn:
+      - text: "Aula 15: Residuals versus fitted values"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/residuals-versus-fitted-values
+      - text: "Ana’s notes: The equation, slowly"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-equation-slowly
+      - text: "App: Simple regression"
+        url: https://tiagoamarques.github.io/IllustratingSimpleRegression/
+
+  - id: residual-types
+    term: Residuals in GLMs
+    topic: GLMs
+    definition: >-
+      Response residuals keep the original units. Pearson residuals are divided by the
+      standard deviation the model expects. Deviance residuals are the signed square root of
+      each observation’s contribution to the deviance. The last two are the most useful for
+      diagnostic plots.
+    r: "residuals(m, type = \"pearson\")"
+    see: [deviance, overdispersion, simulated-residuals]
+    learn:
+      - text: "Aulas 16–17: GLM residuals: why several?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/glm-residuals-why-several
+
+  - id: resolution-extent
+    term: Resolution and extent
+    topic: Species distributions
+    definition: >-
+      Resolution (grain) is the cell size of a map; extent is the total area covered. Both
+      change what a model can detect, and a small extent may capture only part of a species’
+      niche.
+    see: [sdm, niche]
+    learn:
+      - text: "Ana’s notes: Resolution and extent"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#resolution-and-extent
+
+  - id: rsf
+    term: Resource and step selection
+    topic: Space, time & movement
+    definition: >-
+      Models that compare locations or steps an animal used with others that were available.
+      Coefficients describe selection relative to that definition of availability, not
+      absolute preference.
+    r: "amt::fit_rsf(); amt::fit_issf()"
+    see: [step-length, home-range]
+    learn:
+      - text: "Aula 19: Resource selection and step selection"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/resource-selection-and-step-selection
+
+  - id: response-variable
+    term: Response variable
+    topic: Linear models
+    definition: >-
+      The variable the model aims to explain or predict; also called the outcome or
+      dependent variable. The values it can take (its support) guide the choice of
+      distribution.
+    r: "response ~ predictor"
+    see: [predictor, family]
+    learn:
+      - text: "Ana’s notes: The words you need"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#the-words-you-need
+      - text: "Aulas 16–17: Response scale and model structure"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/response-scale-and-model-structure
+
+  - id: rmse
+    term: RMSE (root mean squared error)
+    topic: Selection & validation
+    definition: >-
+      The square root of the average squared prediction error, in the units of the response.
+      Large errors weigh more than in the MAE. Compare models using data not used in the
+      fit.
+    r: "sqrt(mean((obs - pred)^2))"
+    see: [mae, cross-validation]
+    learn:
+      - text: "Aula 15: In-sample fit is optimistic"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/in-sample-fit-is-optimistic
+      - text: "Aula 15: What should we measure?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/what-should-we-measure
+
+  - id: sampling-unit
+    term: Sampling and experimental unit
+    topic: Foundations
+    definition: >-
+      The sampling unit is what is selected and measured, such as a plot or an animal. The
+      experimental unit is the smallest unit that receives a treatment independently. The
+      number of experimental units is the true replication of the treatment.
+    see: [pseudoreplication, independence]
+    learn:
+      - text: "Aula 18: Pseudoreplication"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/pseudoreplication
+
+  - id: sampling-bias
+    term: Sampling bias
+    topic: Species distributions
+    definition: >-
+      Systematic over- or under-representation of some places, times or individuals, such as
+      more records near roads. A larger sample with the same bias does not solve it.
+    see: [presence-only, observation-process, thinning]
+    learn:
+      - text: "Ana’s notes: Issues to consider with occurrences"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#issues-to-consider-with-occurrences
+      - text: "Aula 15: Model selection cannot salvage a bad design"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/model-selection-cannot-salvage-a-bad-design
+
+  - id: seasonality
+    term: Seasonality
+    topic: Space, time & movement
+    definition: >-
+      A pattern that repeats with a known period, such as every year or every day. Model it,
+      for example with a cyclic smooth, so that it is not mistaken for a trend or for
+      unexplained autocorrelation.
+    see: [cyclic-smooth, trend]
+    learn:
+      - text: "Aula 19: Components of a time series"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/components-of-a-time-series
+
+  - id: sensitivity-analysis
+    term: Sensitivity analysis
+    topic: Selection & validation
+    definition: >-
+      Repeating the analysis with other reasonable choices, such as leaving out an
+      influential point or using another model, to see whether the conclusions hold.
+    see: [cooks-distance, bootstrap]
+    learn:
+      - text: "Aula 15: Sensitivity analysis"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/sensitivity-analysis
+
+  - id: simpson
+    term: Simpson’s paradox
+    topic: Foundations
+    definition: >-
+      An association seen in the whole dataset that disappears or reverses within groups.
+      For example, the relationship between vegetation cover and beetle abundance may change
+      sign once habitat is taken into account.
+    see: [confounding, interaction]
+    learn:
+      - text: "App: Simpson’s paradox"
+        url: https://tiagoamarques.github.io/SimpsonsParadox/
+
+  - id: simulated-residuals
+    term: Simulated (quantile) residuals
+    topic: Mixed models
+    definition: >-
+      Residuals obtained by comparing each observation with values simulated from the fitted
+      model. If the model is adequate, scaled residuals are roughly uniform between 0 and 1.
+      They work for binary, count and mixed models, where ordinary residual plots mislead.
+    r: "DHARMa::simulateResiduals()"
+    see: [residual-types, glmm]
+    learn:
+      - text: "Aula 18: GLMM simulated-residual diagnostics"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/glmm-diagnostic-plots
+      - text: "Aula 19: Randomized quantile residuals"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/quantile-residuals
+
+  - id: simulation
+    term: Simulation
+    topic: Foundations
+    definition: >-
+      Generating artificial data from known parameter values, then fitting a model to see
+      whether it recovers them. It builds intuition and tests methods when the truth is
+      known.
+    r: "rnorm(); rpois()"
+    learn:
+      - text: "Aulas 16–17: Why simulate ecological data?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/why-simulate-ecological-data
+      - text: "Ana’s notes: Simulation: your best teacher"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#simulation-your-best-teacher
+
+  - id: singular-fit
+    term: Singular fit
+    topic: Mixed models
+    definition: >-
+      A mixed model in which a random-effect variance is estimated at (or very near) zero,
+      or a correlation at ±1. The random structure is often too complex for the data.
+      Simplify it with scientific justification.
+    r: "isSingular(m)"
+    see: [random-slope, convergence]
+    learn:
+      - text: "Aula 18: Singular fits"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/singular-fits
+
+  - id: smooth
+    term: Smooth
+    topic: GAMs
+    definition: >-
+      A flexible curve estimated from the data in a GAM, written s(x). A penalty limits
+      unnecessary wiggles. Its p-value tests for a relationship; only the plot shows the
+      shape.
+    r: "s(x)"
+    see: [basis-function, edf, partial-effect]
+    learn:
+      - text: "Aulas 16–17: The GAM extension"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/the-gam-extension
+      - text: "Aulas 16–17: GAM smooth term"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/gam-smooth-term
+      - text: "App: GAM basis functions"
+        url: https://tiagoamarques.github.io/GAMbasisfunctions/
+
+  - id: smoothing-parameter
+    term: Smoothing parameter
+    topic: GAMs
+    definition: >-
+      The value that controls how strongly wiggliness is penalised in a smooth. High values
+      give nearly straight lines; low values allow more curvature. It is normally estimated
+      from the data, for example by REML.
+    r: "gam(…, method = \"REML\")"
+    see: [edf, k, reml]
+    learn:
+      - text: "Aulas 16–17: Basis size and effective degrees of freedom"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/basis-size-and-effective-degrees-of-freedom
+      - text: "Aulas 16–17: Smoothness and overfitting"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/smoothness-and-overfitting
+      - text: "App: GAM basis functions"
+        url: https://tiagoamarques.github.io/GAMbasisfunctions/
+
+  - id: scr
+    term: Spatial capture–recapture (SCR)
+    topic: Detection & abundance
+    definition: >-
+      Capture–recapture that also uses where each animal was detected. Detection falls with
+      distance from an unobserved activity centre, so density can be estimated without
+      defining an effective trapping area in advance.
+    r: "secr::secr.fit()"
+    see: [capture-recapture, detection-function]
+    learn:
+      - text: "Aula 19: Spatial capture-recapture"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/spatial-capture-recapture
+
+  - id: thinning
+    term: Spatial thinning
+    topic: Species distributions
+    definition: >-
+      Removing records that are very close together, for example keeping one presence per
+      cell, to reduce the effect of uneven sampling and spatial dependence. It discards data
+      and does not fully correct sampling bias.
+    see: [sampling-bias, presence-only]
+    learn:
+      - text: "Ana’s notes: Issues to consider with occurrences"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#issues-to-consider-with-occurrences
+
+  - id: sdm
+    term: Species distribution model (SDM)
+    topic: Species distributions
+    definition: >-
+      A model that relates species records to environmental variables to map where
+      conditions are suitable. With presence-only data, the output is relative suitability
+      rather than probability of presence.
+    see: [niche, presence-only, dsm]
+    learn:
+      - text: "Ana’s notes: ENMs vs. SDMs"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#enms-vs.-sdms
+      - text: "Ana’s notes: Step 5 — Analysis, interpretation and applications"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#step-5-analysis-interpretation-and-applications
+
+  - id: standard-error
+    term: Standard error (SE)
+    topic: Foundations
+    definition: >-
+      The estimated standard deviation of an estimate across repeated samples: how uncertain
+      the estimate is. The standard deviation, by contrast, describes how much the
+      observations themselves vary.
+    r: "summary(m)"
+    see: [confidence-interval]
+    learn:
+      - text: "Ana’s notes: Reading R's output: the lizard example"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#reading-rs-output-the-lizard-example
+
+  - id: state-space
+    term: State-space model
+    topic: Space, time & movement
+    definition: >-
+      A time-series model that separates the true, unobserved state, such as population size
+      or location, from noisy observations of it. It estimates process variation and
+      observation error separately.
+    see: [hmm, hierarchical, latent-variable]
+    learn:
+      - text: "Aula 19: State-space models separate process and observation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/state-space-models-separate-process-and-observation
+      - text: "Aula 19: State-space movement models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/state-space-movement-models
+
+  - id: stationarity
+    term: Stationarity
+    topic: Space, time & movement
+    definition: >-
+      A property of a time series whose mean, variance and autocorrelation structure do not
+      change over time. A series with a trend is not stationary; differencing or modelling
+      the trend can help.
+    r: "diff(x)"
+    see: [arima, trend]
+    learn:
+      - text: "Aula 19: AR, MA, ARMA and ARIMA models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/ar-ma-arma-and-arima-models
+
+  - id: statistical-significance
+    term: Statistical significance (α)
+    topic: Foundations
+    definition: >-
+      A result is called significant when p is at or below a level α fixed in advance, often
+      0.05. With a very large sample, even a trivial effect can be significant.
+    see: [p-value, ecological-relevance, type-errors]
+    learn:
+      - text: "Aula 21: Sample size changes significance, not biology"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/sample-size-changes-significance-not-biology
+      - text: "Ana’s notes: What is a statistical test?"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#what-is-a-statistical-test-t05
+      - text: "App: Significance and ecological relevance"
+        url: https://tiagoamarques.github.io/EcologicalRelevance/
+
+  - id: step-length
+    term: Step length and turning angle
+    topic: Space, time & movement
+    definition: >-
+      Step length is the distance between consecutive locations; turning angle is the change
+      in direction between consecutive steps. Long, straight steps suggest travelling;
+      short, winding ones may suggest foraging or searching.
+    see: [hmm, rsf]
+    learn:
+      - text: "Aula 19: Movement data are ordered locations"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/movement-data-are-ordered-locations
+      - text: "Aula 19: A path from steps and turns"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/a-path-from-steps-and-turns
+
+  - id: stepwise
+    term: Stepwise selection
+    topic: Selection & validation
+    definition: >-
+      An automatic search that adds or removes terms one at a time to improve a criterion
+      such as AIC. It finds the best model it visited, not the true one, and small changes
+      in the data can change the result.
+    r: "step(m)"
+    see: [candidate-models, bootstrap]
+    learn:
+      - text: "Aula 15: Automated search using AIC"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/automated-search-using-aic
+      - text: "Aula 15: Why stepwise results can be unstable"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/why-stepwise-results-can-be-unstable
+
+  - id: structural-zero
+    term: Structural zero
+    topic: Special responses
+    definition: >-
+      A zero from a process that can only give zero, such as a count of a species where the
+      habitat makes it impossible. In zero-inflated models, these are the “extra” zeros.
+    see: [zero-inflated, false-zero]
+    learn:
+      - text: "Aula 19: Zero-inflated count model"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/zero-inflated-count-model
+      - text: "Aula 19: Three reasons for zeros"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/three-reasons-for-zeros
+
+  - id: survival
+    term: Survival analysis
+    topic: Special responses
+    definition: >-
+      Methods for the time until an event, such as death or nest failure, that handle
+      individuals whose event was not observed before the study ended (censoring).
+    r: "survival::coxph()"
+    see: [censoring]
+    learn:
+      - text: "Aula 19: Truncation versus censoring"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/truncation-versus-censoring
+
+  - id: target-population
+    term: Target population
+    topic: Foundations
+    definition: >-
+      The full set of individuals, sites or times to which the conclusions should apply. The
+      sample and the validation should represent it.
+    see: [estimand, validation]
+    learn:
+      - text: "Aula 15: Validation must match the target population"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/validation-must-match-the-target-population
+      - text: "Aula 15: From the fitted sample to the population"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/from-the-fitted-sample-to-the-population
+
+  - id: tensor-product
+    term: Tensor product smooth
+    topic: GAMs
+    definition: >-
+      A smooth surface for the interaction of predictors measured in different units, such
+      as depth and temperature. For predictors in the same units, such as map coordinates,
+      s(x, y) can be used.
+    r: "te(depth, temp)"
+    see: [smooth, interaction]
+    learn:
+      - text: "Aulas 16–17: Other useful GAM basis functions"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/other-gam-bases
+
+  - id: threshold
+    term: Threshold (binarisation)
+    topic: Species distributions
+    definition: >-
+      The cut-off that turns a continuous prediction into suitable/unsuitable or
+      presence/absence. The choice is partly arbitrary and loses information, so keep the
+      continuous map unless a yes/no decision is needed.
+    see: [confusion-matrix, sdm]
+    learn:
+      - text: "Ana’s notes: Step 5 — Analysis, interpretation and applications"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#step-5-analysis-interpretation-and-applications
+
+  - id: tidy-data
+    term: Tidy data
+    topic: Foundations
+    definition: >-
+      Data arranged so that each row is one observation, each column one variable and each
+      cell one value. It makes analysis simpler and errors easier to see.
+    see: [eda, fair]
+    learn:
+      - text: "Ana’s notes: Data: the rules"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#data-the-rules-t04
+
+  - id: transformation
+    term: Transformation
+    topic: Linear models
+    definition: >-
+      Re-expressing a variable on another scale, such as its logarithm. Using log(area) as a
+      predictor means that each doubling of area has the same expected effect.
+      Log-transforming the response is not the same as using a log link.
+    r: "log(x)"
+    see: [linear-model, link-function]
+    learn:
+      - text: "Aula 15: Data representation changes the question"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/data-representation-main
+      - text: "Ana’s notes: Transforming a predictor"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#transforming-a-predictor
+
+  - id: trend
+    term: Trend
+    topic: Space, time & movement
+    definition: >-
+      A long-term, directional change in the level of a time series, separate from
+      seasonality and short-term fluctuations.
+    see: [seasonality, stationarity]
+    learn:
+      - text: "Aula 19: Components of a time series"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/components-of-a-time-series
+
+  - id: truncation
+    term: Truncation
+    topic: Special responses
+    definition: >-
+      Observations outside a certain range never enter the dataset. If only infected fish
+      are sampled, a parasite count of zero is impossible. The model must account for this
+      inclusion rule.
+    see: [censoring, zero-truncated]
+    learn:
+      - text: "Aula 19: Truncation changes who enters the dataset"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/truncation-changes-who-enters-the-dataset
+      - text: "Aula 19: Truncation versus censoring"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/truncation-versus-censoring
+
+  - id: t-test
+    term: t-test
+    topic: Linear models
+    definition: >-
+      A test that compares a mean with a fixed value, or two means with each other. The
+      equal-variance two-sample t-test is a linear model with one two-level factor.
+    r: "t.test(); lm(y ~ group)"
+    see: [anova, linear-model]
+    learn:
+      - text: "Aula 21: Familiar tests were models all along"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/familiar-tests-were-models-all-along
+      - text: "Ana’s notes: Most classic tests are just linear models"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#most-classic-tests-are-just-linear-models-t14
+      - text: "App: Hypothesis testing"
+        url: https://tiagoamarques.github.io/illustratingNHST/
+
+  - id: tweedie
+    term: Tweedie distribution
+    topic: Distributions & links
+    definition: >-
+      As used in this course, a distribution for non-negative continuous data with exact
+      zeros and right skew, such as biomass per haul. Its variance is φμ<sup>p</sup>, with p
+      between 1 and 2. One model describes both zeros and positive values, usually with a
+      log link.
+    r: "mgcv::gam(family = tw())"
+    see: [gamma-distribution, hurdle]
+    learn:
+      - text: "Aulas 16–17: Fitting the Tweedie model"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2016_17/glm_gam_introduction.html#/fitting-the-tweedie-model
+      - text: "Aula 19: Tweedie versus two-part models"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/tweedie-two-part
+
+  - id: type-errors
+    term: Type I and Type II errors
+    topic: Foundations
+    definition: >-
+      Type I: rejecting a true null hypothesis (a false alarm). Type II: failing to reject a
+      false one (a missed effect). In conservation, missing a real decline may be the more
+      costly mistake.
+    see: [power, p-value]
+    learn:
+      - text: "Ana’s notes: Two ways to be wrong"
+        url: https://tiagoamarques.github.io/EcologicalModelling/#two-ways-to-be-wrong
+      - text: "App: Hypothesis testing"
+        url: https://tiagoamarques.github.io/illustratingNHST/
+
+  - id: validation
+    term: Validation
+    topic: Selection & validation
+    definition: >-
+      Checking how well a model predicts data that were not used to fit it. The test should
+      resemble the intended use: new sites, new years or new regions. Diagnostics, by
+      contrast, check agreement with the fitted data.
+    see: [cross-validation, target-population]
+    learn:
+      - text: "Aula 21: Validation must resemble the intended use"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2021/aula21_course_synthesis.html#/validation-must-resemble-the-intended-use
+      - text: "Aula 15: From the fitted sample to the population"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/from-the-fitted-sample-to-the-population
+
+  - id: variance-components
+    term: Variance components
+    topic: Mixed models
+    definition: >-
+      The separate variances estimated by a mixed model: between groups (random intercepts
+      or slopes) and within groups (residual). They show where the unexplained variation
+      lies.
+    r: "VarCorr(m)"
+    see: [icc, random-effect]
+    learn:
+      - text: "Aula 18: Random-intercept model output"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/random-intercept-model-output
+      - text: "Aula 18: Three sources of variation"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/three-sources-of-variation
+
+  - id: vif
+    term: VIF (variance inflation factor)
+    topic: Linear models
+    definition: >-
+      How much collinearity increases the variance of a coefficient: 1 / (1 − R²), where R²
+      comes from regressing that predictor on the others. A VIF of 1 means no linear
+      redundancy; the standard error is multiplied by √VIF.
+    r: "car::vif(m)"
+    see: [collinearity]
+    learn:
+      - text: "Aula 15: Redundancy and collinearity"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2015/model_selection_validation.html#/redundancy-and-collinearity
+
+  - id: centring
+    term: Within-group centring
+    topic: Mixed models
+    definition: >-
+      Splitting a predictor into each group’s mean and each observation’s deviation from
+      that mean. It separates differences between groups from changes within them, which may
+      have different ecological meanings.
+    r: "x - ave(x, group)"
+    see: [mixed-model, intercept]
+    learn:
+      - text: "Aula 18: Centering within and among groups"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2018/random_effects_mixed_models.html#/centering-within-and-among-groups
+
+  - id: zero-inflated
+    term: Zero-inflated model
+    topic: Special responses
+    definition: >-
+      A mixture of two processes: one that produces only extra zeros and one that produces
+      ordinary counts, which can also be zero. Use it when a suitable count model still
+      predicts too few zeros; many zeros alone are not proof.
+    r: "glmmTMB(…, ziformula = ~ x)"
+    see: [hurdle, structural-zero, overdispersion]
+    learn:
+      - text: "Aula 19: Zero-inflated count model"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/zero-inflated-count-model
+      - text: "Aula 19: More zeros than which model expects?"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/more-zeros-than-which-model-expects
+
+  - id: zero-truncated
+    term: Zero-truncated count model
+    topic: Special responses
+    definition: >-
+      A count model for data in which zero cannot occur, such as group size or parasites in
+      infected hosts. Predictions apply only to the units that could be included.
+    r: "glmmTMB(family = truncated_poisson)"
+    see: [truncation, hurdle]
+    learn:
+      - text: "Aula 19: Why an ordinary count likelihood is wrong"
+        url: https://tiagoamarques.github.io/EcologicalModellingHub/slides/Aulas/Aula%2019/models_for_special_data.html#/why-an-ordinary-count-likelihood-is-wrong

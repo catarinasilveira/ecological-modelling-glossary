@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Short definitions of ecological-modelling terms, with links to the lectures, study notes and apps that explain them.">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="glossary.js"></script>
+</head>
+<body>
+  <nav class="bar" aria-label="Course links"><a href="https://tiagoamarques.github.io/EcologicalModellingHub/">Ecological Modelling Hub</a>{{BAR}}</nav>
+  <header class="top">
+    <h1>{{TITLE}}</h1>
+    <p>{{COUNT}} short definitions for students of Modelação Ecológica, with links to the lectures, study notes and apps that explain them.</p>
+  </header>
+  <main id="main">
+    <div class="tools">
+      <label for="search">Search terms, definitions and R functions</label>
+      <input id="search" type="search" placeholder="Try ‘odds’, ‘logit’ or ‘glmer’" autocomplete="off">
+      <nav class="alphabet" aria-label="Jump to a letter">{{ALPHABET}}</nav>
+    </div>
+    <div class="topics" role="group" aria-label="Filter by topic">{{TOPICS}}</div>
+    <p id="status" aria-live="polite"></p>
+    <p id="empty" hidden>No term matches. Try a shorter word or choose “All topics”.</p>
+{{ENTRIES}}
+  </main>
+  <footer>
+    <p>{{AUTHOR}}Based on the course lectures and <a href="https://tiagoamarques.github.io/EcologicalModelling/">Ana Pedroso’s notes</a>. The definitions were drafted with the help of Claude.{{LINKS}}</p>
+  </footer>
+</body>
+</html>
