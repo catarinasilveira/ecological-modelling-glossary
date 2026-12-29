@@ -5,15 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Short definitions of ecological-modelling terms, with links to the lectures, study notes and apps that explain them.">
   <title>{{TITLE}}</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="glossary.js"></script>
 </head>
 <body>
-  <nav class="bar" aria-label="Course links"><a href="https://tiagoamarques.github.io/EcologicalModellingHub/">Ecological Modelling Hub</a>{{BAR}}</nav>
-  <header class="top">
-    <h1>{{TITLE}}</h1>
-    <p>{{COUNT}} short definitions for students of Modelação Ecológica, with links to the lectures, study notes and apps that explain them.</p>
+  <header class="bar">
+    <a class="home" href="https://tiagoamarques.github.io/EcologicalModellingHub/"><span class="mark">ME</span> <span class="name">Modelação Ecológica</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')">Menu</button>
+    <nav class="links" id="links" aria-label="Course links">
+      <a href="https://tiagoamarques.github.io/EcologicalModellingHub/">Home</a>
+      <a href="https://tiagoamarques.github.io/EcologicalModellingHub/lectures.html">Lectures</a>
+      <a href="https://tiagoamarques.github.io/EcologicalModellingHub/resources.html">Resources</a>
+      <a href="https://tiagoamarques.github.io/EcologicalModellingHub/contribute.html">Contribute</a>
+      {{BAR}}
+    </nav>
   </header>
+  <div class="top">
+    <p class="label">Glossary</p>
+    <h1>The vocabulary of ecological modelling</h1>
+    <p class="lede">Short definitions of {{COUNT}} terms used in the course, with links to the lectures, study notes and apps that explain them.</p>
+  </div>
   <main id="main">
     <div class="tools">
       <label for="search">Search terms, definitions and R functions</label>
@@ -22,11 +33,13 @@
     </div>
     <div class="topics" role="group" aria-label="Filter by topic">{{TOPICS}}</div>
     <p id="status" aria-live="polite"></p>
-    <p id="empty" hidden>No term matches. Try a shorter word or choose “All topics”.</p>
+    <p class="note" id="empty" hidden>No term matches. Try a shorter word or choose “All topics”.</p>
 {{ENTRIES}}
+    <p class="note about"><strong>Something missing or unclear?</strong>{{LINKS}} Definitions are written for this course and draw on its lectures and <a href="https://tiagoamarques.github.io/EcologicalModelling/">Ana Pedroso’s notes</a>. Interactive apps are linked where they help. The definitions were drafted with the help of Claude.</p>
   </main>
   <footer>
-    <p>{{AUTHOR}}Based on the course lectures and <a href="https://tiagoamarques.github.io/EcologicalModelling/">Ana Pedroso’s notes</a>. The definitions were drafted with the help of Claude.{{LINKS}}</p>
+    <p>{{AUTHOR}}Modelação Ecológica · Glossary</p>
+    <p><a href="https://tiagoamarques.github.io/EcologicalModellingHub/">Course hub</a> · <a href="https://tiagoamarques.github.io/EcologicalModellingHub/lectures.html">Lectures</a> · <a href="https://tiagoamarques.github.io/EcologicalModellingHub/contribute.html">Contribution guide</a></p>
   </footer>
 </body>
 </html>
